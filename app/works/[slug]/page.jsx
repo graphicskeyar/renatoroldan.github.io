@@ -598,13 +598,13 @@ function ProjectHeader({ project, showDetails = true, children }) {
   return (
     <section className="max-w-container mx-auto px-6 md:px-10">
       <Reveal>
-        <Link
-          href="/#works"
+        <a
+          href={`${assetUrl("/")}#works`}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink transition-colors"
         >
           <span aria-hidden="true">←</span>
           Back to Works
-        </Link>
+        </a>
 
         <div className="relative mt-10 overflow-hidden border-y border-line py-10 md:py-12">
           <MonochromeShapes />

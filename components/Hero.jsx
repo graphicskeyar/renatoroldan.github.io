@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { assetUrl } from "@/lib/site";
 import AbstractIllustration from "./AbstractIllustration";
 
@@ -21,12 +20,12 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="/#works"
+            <a
+              href={`${assetUrl("/")}#works`}
               className="inline-flex items-center justify-center px-7 py-3.5 rounded-card bg-ink text-paper text-sm font-semibold transition-transform duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-lg"
             >
               View My Works
-            </Link>
+            </a>
             <a
               href={assetUrl("/Renato_Roldan_Jr_CV.pdf")}
               target="_blank"

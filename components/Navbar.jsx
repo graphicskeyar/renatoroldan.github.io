@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { assetUrl } from "@/lib/site";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { label: "Home", href: "/#home", section: "home" },
-  { label: "Works", href: "/#works", section: "works" },
-  { label: "About", href: "/#about", section: "about" },
-  { label: "Contact", href: "/#contact", section: "contact" },
+  { label: "Home", href: `${assetUrl("/")}#home`, section: "home" },
+  { label: "Works", href: `${assetUrl("/")}#works`, section: "works" },
+  { label: "About", href: `${assetUrl("/")}#about`, section: "about" },
+  { label: "Contact", href: `${assetUrl("/")}#contact`, section: "contact" },
 ];
 
 export default function Navbar() {
@@ -59,8 +58,8 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper">
       <div className="mx-auto max-w-container px-6 md:px-10">
         <div className="flex h-[76px] items-center justify-between">
-          <Link
-            href="/#home"
+          <a
+            href={`${assetUrl("/")}#home`}
             onClick={() => setOpen(false)}
             className="group flex min-w-0 items-center gap-3.5"
             aria-label="Renato Roldan Jr. — Home"
@@ -82,7 +81,7 @@ export default function Navbar() {
                 Graphic Designer
               </span>
             </span>
-          </Link>
+          </a>
 
           <nav
             className="hidden items-center gap-1 md:flex"
@@ -92,7 +91,7 @@ export default function Navbar() {
               const isActive = activeSection === link.section;
 
               return (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
@@ -102,7 +101,7 @@ export default function Navbar() {
                   }`}
                 >
                   {link.label}
-                </Link>
+                </a>
               );
             })}
           </nav>
@@ -146,7 +145,7 @@ export default function Navbar() {
             const isActive = activeSection === link.section;
 
             return (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 tabIndex={open ? undefined : -1}
@@ -165,7 +164,7 @@ export default function Navbar() {
                 <span className="text-[10px] tabular-nums text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-              </Link>
+              </a>
             );
           })}
         </nav>

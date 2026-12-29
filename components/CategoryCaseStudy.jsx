@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetUrl } from "@/lib/site";
 import ArtworkGallery from "./ArtworkGallery";
 import ProjectMedia from "./ProjectMedia";
 import Reveal from "./Reveal";
@@ -35,13 +36,13 @@ function CaseStudyHero({ project, type }) {
   return (
     <section className="mx-auto max-w-container px-6 md:px-10">
       <Reveal>
-        <Link
-          href="/#works"
+        <a
+          href={`${assetUrl("/")}#works`}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
         >
           <span aria-hidden="true">←</span>
           Back to Works
-        </Link>
+        </a>
 
         <div className="mt-10 border-y border-line py-10 md:py-14">
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_0.42fr]">
